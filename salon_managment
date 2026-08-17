@@ -1,0 +1,1024 @@
+import os
+
+
+# ==========================================
+#           SALON MANAGEMENT SYSTEM
+# ==========================================
+
+
+# ------------------------------------------
+# Customer Class
+# ------------------------------------------
+
+class Customer:
+
+    def __init__(self, customer_id, name, phone, gender):
+        self.customer_id = customer_id
+        self.name = name
+        self.phone = phone
+        self.gender = gender
+
+    def display_customer(self):
+
+        print("\nCustomer Details")
+        print("-" * 30)
+        print("Customer ID:", self.customer_id)
+        print("Name:", self.name)
+        print("Phone:", self.phone)
+        print("Gender:", self.gender)
+
+
+# ------------------------------------------
+# Service Class
+# ------------------------------------------
+
+class Service:
+
+    def __init__(self, service_id, name, price):
+
+        self.service_id = service_id
+        self.name = name
+        self.price = price
+
+    def display_service(self):
+
+        print(
+            self.service_id,
+            "|",
+            self.name,
+            "| Rs.",
+            self.price
+        )
+
+
+# ------------------------------------------
+# Appointment Class
+# ------------------------------------------
+
+class Appointment:
+
+    def __init__(
+        self,
+        appointment_id,
+        customer,
+        service,
+        date,
+        time
+    ):
+
+        self.appointment_id = appointment_id
+        self.customer = customer
+        self.service = service
+        self.date = date
+        self.time = time
+        self.status = "Booked"
+
+    def display_appointment(self):
+
+        print("\n" + "=" * 40)
+
+        print("Appointment ID:",
+              self.appointment_id)
+
+        print("Customer:",
+              self.customer.name)
+
+        print("Service:",
+              self.service.name)
+
+        print("Price: Rs.",
+              self.service.price)
+
+        print("Date:",
+              self.date)
+
+        print("Time:",
+              self.time)
+
+        print("Status:",
+              self.status)
+
+        print("=" * 40)
+
+
+# ------------------------------------------
+# Salon Management Class
+# ------------------------------------------
+
+class SalonManagement:
+
+    def __init__(self):
+
+        self.customers = []
+
+        self.services = []
+
+        self.appointments = []
+
+        self.customer_counter = 1
+
+        self.appointment_counter = 1
+
+        # Add default salon services
+
+        self.add_default_services()
+
+
+    # --------------------------------------
+    # Add Default Services
+    # --------------------------------------
+
+    def add_default_services(self):
+
+        self.services.append(
+            Service(
+                1,
+                "Hair Cut",
+                500
+            )
+        )
+
+        self.services.append(
+            Service(
+                2,
+                "Hair Coloring",
+                2500
+            )
+        )
+
+        self.services.append(
+            Service(
+                3,
+                "Facial",
+                3000
+            )
+        )
+
+        self.services.append(
+            Service(
+                4,
+                "Manicure",
+                1500
+            )
+        )
+
+        self.services.append(
+            Service(
+                5,
+                "Pedicure",
+                1800
+            )
+        )
+
+        self.services.append(
+            Service(
+                6,
+                "Bridal Makeup",
+                15000
+            )
+        )
+
+        self.services.append(
+            Service(
+                7,
+                "Hair Styling",
+                1200
+            )
+        )
+
+
+    # --------------------------------------
+    # Add Customer
+    # --------------------------------------
+
+    def add_customer(self):
+
+        print("\nADD NEW CUSTOMER")
+        print("-" * 30)
+
+        name = input(
+            "Enter customer name: "
+        )
+
+        phone = input(
+            "Enter phone number: "
+        )
+
+        gender = input(
+            "Enter gender: "
+        )
+
+        customer = Customer(
+
+            self.customer_counter,
+
+            name,
+
+            phone,
+
+            gender
+        )
+
+        self.customers.append(
+            customer
+        )
+
+        print(
+            "\nCustomer added successfully!"
+        )
+
+        print(
+            "Customer ID:",
+            self.customer_counter
+        )
+
+        self.customer_counter += 1
+
+
+    # --------------------------------------
+    # View All Customers
+    # --------------------------------------
+
+    def view_customers(self):
+
+        if len(self.customers) == 0:
+
+            print(
+                "\nNo customers found!"
+            )
+
+            return
+
+
+        print("\n" + "=" * 60)
+
+        print(
+            "CUSTOMER LIST"
+        )
+
+        print("=" * 60)
+
+
+        for customer in self.customers:
+
+            print(
+                "ID:",
+                customer.customer_id
+            )
+
+            print(
+                "Name:",
+                customer.name
+            )
+
+            print(
+                "Phone:",
+                customer.phone
+            )
+
+            print(
+                "Gender:",
+                customer.gender
+            )
+
+            print(
+                "-" * 30
+            )
+
+
+    # --------------------------------------
+    # Search Customer
+    # --------------------------------------
+
+    def search_customer(self):
+
+        if len(self.customers) == 0:
+
+            print(
+                "\nNo customers available!"
+            )
+
+            return
+
+
+        customer_id = int(
+            input(
+                "Enter Customer ID to search: "
+            )
+        )
+
+
+        for customer in self.customers:
+
+            if (
+                customer.customer_id
+                == customer_id
+            ):
+
+                customer.display_customer()
+
+                return
+
+
+        print(
+            "\nCustomer not found!"
+        )
+
+
+    # --------------------------------------
+    # View Services
+    # --------------------------------------
+
+    def view_services(self):
+
+        print("\n" + "=" * 50)
+
+        print(
+            "SALON SERVICES"
+        )
+
+        print("=" * 50)
+
+        print(
+            "ID | SERVICE | PRICE"
+        )
+
+        print("-" * 50)
+
+
+        for service in self.services:
+
+            service.display_service()
+
+
+    # --------------------------------------
+    # Add New Service
+    # --------------------------------------
+
+    def add_service(self):
+
+        print("\nADD NEW SERVICE")
+
+        service_id = len(
+            self.services
+        ) + 1
+
+
+        name = input(
+            "Enter service name: "
+        )
+
+
+        price = float(
+            input(
+                "Enter service price: "
+            )
+        )
+
+
+        service = Service(
+
+            service_id,
+
+            name,
+
+            price
+        )
+
+
+        self.services.append(
+            service
+        )
+
+
+        print(
+            "\nNew service added successfully!"
+        )
+
+
+    # --------------------------------------
+    # Find Customer
+    # --------------------------------------
+
+    def find_customer(
+        self,
+        customer_id
+    ):
+
+        for customer in self.customers:
+
+            if (
+                customer.customer_id
+                == customer_id
+            ):
+
+                return customer
+
+
+        return None
+
+
+    # --------------------------------------
+    # Find Service
+    # --------------------------------------
+
+    def find_service(
+        self,
+        service_id
+    ):
+
+        for service in self.services:
+
+            if (
+                service.service_id
+                == service_id
+            ):
+
+                return service
+
+
+        return None
+
+
+    # --------------------------------------
+    # Book Appointment
+    # --------------------------------------
+
+    def book_appointment(self):
+
+        if len(self.customers) == 0:
+
+            print(
+                "\nPlease add a customer first!"
+            )
+
+            return
+
+
+        print("\nBOOK APPOINTMENT")
+
+
+        self.view_customers()
+
+
+        customer_id = int(
+            input(
+                "\nEnter Customer ID: "
+            )
+        )
+
+
+        customer = self.find_customer(
+            customer_id
+        )
+
+
+        if customer is None:
+
+            print(
+                "\nCustomer not found!"
+            )
+
+            return
+
+
+        self.view_services()
+
+
+        service_id = int(
+            input(
+                "\nEnter Service ID: "
+            )
+        )
+
+
+        service = self.find_service(
+            service_id
+        )
+
+
+        if service is None:
+
+            print(
+                "\nService not found!"
+            )
+
+            return
+
+
+        date = input(
+            "Enter appointment date (DD-MM-YYYY): "
+        )
+
+
+        time = input(
+            "Enter appointment time: "
+        )
+
+
+        appointment = Appointment(
+
+            self.appointment_counter,
+
+            customer,
+
+            service,
+
+            date,
+
+            time
+        )
+
+
+        self.appointments.append(
+            appointment
+        )
+
+
+        print(
+            "\nAppointment booked successfully!"
+        )
+
+
+        print(
+            "Appointment ID:",
+            self.appointment_counter
+        )
+
+
+        self.appointment_counter += 1
+
+
+    # --------------------------------------
+    # View All Appointments
+    # --------------------------------------
+
+    def view_appointments(self):
+
+        if len(self.appointments) == 0:
+
+            print(
+                "\nNo appointments found!"
+            )
+
+            return
+
+
+        print(
+            "\nALL APPOINTMENTS"
+        )
+
+
+        for appointment in self.appointments:
+
+            appointment.display_appointment()
+
+
+    # --------------------------------------
+    # Search Appointment
+    # --------------------------------------
+
+    def search_appointment(self):
+
+        appointment_id = int(
+            input(
+                "Enter Appointment ID: "
+            )
+        )
+
+
+        for appointment in self.appointments:
+
+            if (
+                appointment.appointment_id
+                == appointment_id
+            ):
+
+                appointment.display_appointment()
+
+                return
+
+
+        print(
+            "\nAppointment not found!"
+        )
+
+
+    # --------------------------------------
+    # Cancel Appointment
+    # --------------------------------------
+
+    def cancel_appointment(self):
+
+        appointment_id = int(
+            input(
+                "Enter Appointment ID to cancel: "
+            )
+        )
+
+
+        for appointment in self.appointments:
+
+            if (
+                appointment.appointment_id
+                == appointment_id
+            ):
+
+                appointment.status = "Cancelled"
+
+
+                print(
+                    "\nAppointment cancelled successfully!"
+                )
+
+
+                return
+
+
+        print(
+            "\nAppointment not found!"
+        )
+
+
+    # --------------------------------------
+    # Generate Bill
+    # --------------------------------------
+
+    def generate_bill(self):
+
+        appointment_id = int(
+            input(
+                "Enter Appointment ID: "
+            )
+        )
+
+
+        for appointment in self.appointments:
+
+            if (
+                appointment.appointment_id
+                == appointment_id
+            ):
+
+
+                service_price = (
+                    appointment.service.price
+                )
+
+
+                tax = (
+                    service_price * 0.05
+                )
+
+
+                total = (
+                    service_price + tax
+                )
+
+
+                print("\n" + "=" * 40)
+
+                print(
+                    "SALON BILL"
+                )
+
+                print("=" * 40)
+
+
+                print(
+                    "Customer:",
+                    appointment.customer.name
+                )
+
+
+                print(
+                    "Service:",
+                    appointment.service.name
+                )
+
+
+                print(
+                    "Service Price: Rs.",
+                    service_price
+                )
+
+
+                print(
+                    "Tax (5%): Rs.",
+                    tax
+                )
+
+
+                print(
+                    "Total Bill: Rs.",
+                    total
+                )
+
+
+                print("=" * 40)
+
+
+                return
+
+
+        print(
+            "\nAppointment not found!"
+        )
+
+
+    # --------------------------------------
+    # Save Customers To File
+    # --------------------------------------
+
+    def save_customers_to_file(self):
+
+        file = open(
+            "customers.txt",
+            "w"
+        )
+
+
+        for customer in self.customers:
+
+            file.write(
+
+                str(customer.customer_id)
+                + ","
+
+                + customer.name
+                + ","
+
+                + customer.phone
+                + ","
+
+                + customer.gender
+
+                + "\n"
+            )
+
+
+        file.close()
+
+
+        print(
+            "\nCustomer data saved successfully!"
+        )
+
+
+    # --------------------------------------
+    # Salon Report
+    # --------------------------------------
+
+    def salon_report(self):
+
+        total_customers = len(
+            self.customers
+        )
+
+
+        total_services = len(
+            self.services
+        )
+
+
+        total_appointments = len(
+            self.appointments
+        )
+
+
+        booked = 0
+
+        cancelled = 0
+
+
+        total_revenue = 0
+
+
+        for appointment in self.appointments:
+
+            if (
+                appointment.status
+                == "Booked"
+            ):
+
+                booked += 1
+
+                total_revenue += (
+                    appointment.service.price
+                )
+
+
+            elif (
+                appointment.status
+                == "Cancelled"
+            ):
+
+                cancelled += 1
+
+
+        print("\n" + "=" * 40)
+
+        print(
+            "SALON MANAGEMENT REPORT"
+        )
+
+        print("=" * 40)
+
+
+        print(
+            "Total Customers:",
+            total_customers
+        )
+
+
+        print(
+            "Total Services:",
+            total_services
+        )
+
+
+        print(
+            "Total Appointments:",
+            total_appointments
+        )
+
+
+        print(
+            "Booked Appointments:",
+            booked
+        )
+
+
+        print(
+            "Cancelled Appointments:",
+            cancelled
+        )
+
+
+        print(
+            "Total Revenue: Rs.",
+            total_revenue
+        )
+
+
+        print("=" * 40)
+
+
+# ==========================================
+#              MAIN PROGRAM
+# ==========================================
+
+
+salon = SalonManagement()
+
+
+while True:
+
+
+    print("\n")
+
+    print("=" * 50)
+
+    print(
+        "WELCOME TO SALON MANAGEMENT SYSTEM"
+    )
+
+    print("=" * 50)
+
+
+    print(
+        "1. Add Customer"
+    )
+
+    print(
+        "2. View Customers"
+    )
+
+    print(
+        "3. Search Customer"
+    )
+
+    print(
+        "4. View Salon Services"
+    )
+
+    print(
+        "5. Add New Service"
+    )
+
+    print(
+        "6. Book Appointment"
+    )
+
+    print(
+        "7. View All Appointments"
+    )
+
+    print(
+        "8. Search Appointment"
+    )
+
+    print(
+        "9. Cancel Appointment"
+    )
+
+    print(
+        "10. Generate Bill"
+    )
+
+    print(
+        "11. Save Customers To File"
+    )
+
+    print(
+        "12. Salon Report"
+    )
+
+    print(
+        "13. Exit"
+    )
+
+
+    choice = input(
+        "\nEnter your choice: "
+    )
+
+
+    # --------------------------------------
+    # Menu Conditions
+    # --------------------------------------
+
+    if choice == "1":
+
+        salon.add_customer()
+
+
+    elif choice == "2":
+
+        salon.view_customers()
+
+
+    elif choice == "3":
+
+        salon.search_customer()
+
+
+    elif choice == "4":
+
+        salon.view_services()
+
+
+    elif choice == "5":
+
+        salon.add_service()
+
+
+    elif choice == "6":
+
+        salon.book_appointment()
+
+
+    elif choice == "7":
+
+        salon.view_appointments()
+
+
+    elif choice == "8":
+
+        salon.search_appointment()
+
+
+    elif choice == "9":
+
+        salon.cancel_appointment()
+
+
+    elif choice == "10":
+
+        salon.generate_bill()
+
+
+    elif choice == "11":
+
+        salon.save_customers_to_file()
+
+
+    elif choice == "12":
+
+        salon.salon_report()
+
+
+    elif choice == "13":
+
+        print(
+            "\nThank you for using Salon Management System!"
+        )
+
+        break
+
+
+    else:
+
+        print(
+            "\nInvalid choice! Please try again."
+        )
